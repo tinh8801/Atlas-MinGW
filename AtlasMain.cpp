@@ -5,12 +5,16 @@
 //#include <string>
 #include <cstring>
 #include <vector>
+#ifdef _WIN32
 #include <conio.h>
-//#include <curses.h>
+#else
+#include <curses.h>
+#endif
+#ifdef _WIN32
 #include <io.h>
+#endif
 #include <fcntl.h>
 #include "AtlasCore.h"
-
 using namespace std;
 
 //int _tmain(int argc, _TCHAR* argv[])
@@ -23,11 +27,12 @@ int main(int argc, char* argv[])
 	Logger.SetLogStatus(false);
 	StartTime = clock();
 	//int old_mode = _setmode(_fileno(stdout), _O_U16TEXT); //set stdout sang UTF-16
+	#ifdef _WIN32
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
-
+	#endif
 	printf("Atlas 1.12 by Klarth\n");
-	printf("Biên dịch sử dụng MinGW bởi Huy Thắng\n");
+	printf("Port sang Linux bởi Huy Thắng\n");
 	
 	if (argc != 3 && argc != 5)
 	{
@@ -51,7 +56,7 @@ int main(int argc, char* argv[])
 
 	if (!Atlas.Insert(argv[1 + argoff], argv[2 + argoff]))
 	{
-		printf("Insertion failed\n\n");
+		printf("Chèn script thất bại\n\n");
 		retcode = 2;
 	}
 
@@ -59,7 +64,7 @@ int main(int argc, char* argv[])
 
 	ElapsedTime = EndTime - StartTime;
 
-	printf("Execution time: %u msecs\n", (unsigned int)ElapsedTime);
+	printf("Thời gian thực thi: %u msecs\n", (unsigned int)ElapsedTime);
 
 	return retcode;
 }
